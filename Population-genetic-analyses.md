@@ -8,7 +8,7 @@
 
 plink --file * --r2 --out * --ld-window 10000 --ld-window-kb 200 --ld-window-r2 0 --map3 --noweb
 
-# plink help 文件http://zzz.bwh.harvard.edu/plink/ld.shtml
+plink help 文件http://zzz.bwh.harvard.edu/plink/ld.shtml
 
 4、计算得到每个SNP与其他SNP的LD,将100bp内的LD取平均值
 
