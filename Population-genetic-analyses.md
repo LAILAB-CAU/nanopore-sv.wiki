@@ -24,7 +24,7 @@ plink help 文件http://zzz.bwh.harvard.edu/plink/ld.shtml
     100	0.0348902858627838
     200	0.0549190959311831
  ```
- - vcf file filtering 
+ - vcf file filtering, CRITERIA USED?
  - Covert .vcf file to ped 和 map format 
      ```
      vcftools --vcf *.vcf --plink --out *
