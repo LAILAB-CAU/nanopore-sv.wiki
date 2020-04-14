@@ -20,7 +20,7 @@
 ## [[Population genetic analyses]] 
  - Population structure
  - LD decay
- - Fixation (F_st)
+ - Fixation (F<sub>st</sub>)
  - GWAS
  - SV diversity 
  - SNP diversity
