@@ -18,7 +18,11 @@ plink help 文件http://zzz.bwh.harvard.edu/plink/ld.shtml
 ## LD decay
  ```
  Input file: 
- Output file:
+ Output file: Average_output_DEL.out.1000.vcf.unique.chromosome.vcftools.modify.ld.txt
+    Distance(bp)	Average_R2
+    0	0.032718450507455
+    100	0.0348902858627838
+    200	0.0549190959311831
  ```
  - vcf file filtering 
  - Covert .vcf file to ped 和 map format 
