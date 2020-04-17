@@ -314,5 +314,31 @@ $gatk MergeVcfs \
 ```
 
 # 8.filter vcf
+[使用GATK4进行VQSR或硬过滤](https://gatk.broadinstitute.org/hc/en-us/articles/360035531112--How-to-Filter-variants-either-with-VQSR-or-by-hard-filtering)
 
+```shell
+gatk=/public1/home/sc30797/wangzijian/software/gatk-4.1.0.0/gatk
+#我们分析使用的是SNP，先将其分开来
+$gatk SelectVariants -V GATK.106.HC.vcf.gz -select-type SNP -O GATK.106.Wraw-snp.vcf.gz && echo "only snp done"
+#因为没有高质量的参考snp数据集，所以我们使用硬过滤来过滤
+$gatk VariantFiltration \
+    -V GATK.106.Wraw-snp.vcf.gz \
+    -filter "QD < 2.0" --filter-name "QD2" \
+    -filter "QUAL < 30.0" --filter-name "QUAL30" \
+    -filter "SOR > 3.0" --filter-name "SOR3" \
+    -filter "FS > 60.0" --filter-name "FS60" \
+    -filter "MQ < 40.0" --filter-name "MQ40" \
+    -filter "MQRankSum < -12.5" --filter-name "MQRankSum-12.5" \
+    -filter "ReadPosRankSum < -8.0" --filter-name "ReadPosRankSum-8" \
+    -O GATK.106.snp.hard_filter.vcf.gz && echo "hard filter done"
+#上一步的VariantFiltration只会在原始的文件中加上通过或不通过的tag，并不会排除未通过的site，因此需要再SelectVariants把这些未通过的位点删除
+$gatk SelectVariants -V GATK.106.snp.hard_filter.vcf.gz --set-filtered-gt-to-nocall --exclude-filtered --exclude-non-variants -O GATK.106.snp.after_hard_filtered.vcf.gz
+```
+使用perl脚本，在硬过滤的基础上，过滤missing rate、maf、杂合率、biallelic site
+
+基本的过滤条件是：missing rate < 50%; maf < 5%; 杂合率 < 5%
+```shell
+#perl 输入文件 输出文件
+perl hard_filter_GATK.pl GATK.106.snp.after_hard_filtered.vcf.gz  GATK.106.snp.hard_filter_missrate05.het005.maf005.nobia.vcf
+```
 
