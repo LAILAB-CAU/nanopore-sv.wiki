@@ -1,20 +1,3 @@
-﻿## 计算LD
-
-1、先将vcf 文件利用vcftools 转为 ped 和 map 格式 vcftools --vcf *.vcf --plink --out *
-
-2、将mapw文件格式修改一下能够被plink1.07识别
-
-3、利用plink 计算LD 代码如下
-
-plink --file * --r2 --out * --ld-window 10000 --ld-window-kb 200 --ld-window-r2 0 --map3 --noweb
-
-plink help 文件http://zzz.bwh.harvard.edu/plink/ld.shtml
-
-4、计算得到每个SNP与其他SNP的LD,将100bp内的LD取平均值
-
-5、作图
-
-
 ## LD decay
  ```
  Input file: 
